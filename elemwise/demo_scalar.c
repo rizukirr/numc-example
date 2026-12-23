@@ -4,8 +4,9 @@ static void demo_math_scalar(NumcCtx *ctx) {
   section("Element-wise Scalar Ops");
 
   size_t shape[] = {2, 3};
-  NumcArray *a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *out = numc_array_zeros(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *out =
+      numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
 
   float da[] = {10, 20, 30, 40, 50, 60};
   numc_array_write(a, da);
@@ -37,25 +38,25 @@ static void demo_math_scalar_inplace(NumcCtx *ctx) {
   float da[] = {10, 20, 30, 40, 50, 60};
 
   label("numc_add_scalar_inplace (a += 1000)");
-  NumcArray *a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   numc_array_write(a, da);
   numc_add_scalar_inplace(a, 1000.0);
   numc_array_print(a);
 
   label("numc_sub_scalar_inplace (a -= 5)");
-  a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
+  a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   numc_array_write(a, da);
   numc_sub_scalar_inplace(a, 5.0);
   numc_array_print(a);
 
   label("numc_mul_scalar_inplace (a *= 2)");
-  a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
+  a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   numc_array_write(a, da);
   numc_mul_scalar_inplace(a, 2.0);
   numc_array_print(a);
 
   label("numc_div_scalar_inplace (a /= 10)");
-  a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
+  a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   numc_array_write(a, da);
   numc_div_scalar_inplace(a, 10.0);
   numc_array_print(a);

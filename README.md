@@ -4,7 +4,7 @@ Example programs for [numc](https://github.com/rizukirr/numc), a high-performanc
 
 ## Build
 
-Requires CMake 3.25+ and a C23 compiler (Clang 18+, GCC 14+).
+Requires CMake 3.25+ and a C23 compiler (Clang 19+, GCC 14+).
 
 ```bash
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release

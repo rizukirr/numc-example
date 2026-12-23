@@ -4,9 +4,10 @@ static void demo_maximum_minimum(NumcCtx *ctx) {
   section("Maximum / Minimum");
 
   size_t shape[] = {2, 3};
-  NumcArray *a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *b = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *out = numc_array_zeros(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *b = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *out =
+      numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
 
   float da[] = {1, 5, 3, 8, 2, 7};
   float db[] = {4, 2, 6, 1, 9, 3};
@@ -28,9 +29,9 @@ static void demo_maximum_minimum(NumcCtx *ctx) {
 
   /* int32 */
   label("int32: maximum and minimum");
-  NumcArray *i1 = numc_array_create(ctx, shape, 2, NUMC_DTYPE_INT32);
-  NumcArray *i2 = numc_array_create(ctx, shape, 2, NUMC_DTYPE_INT32);
-  NumcArray *iout = numc_array_zeros(ctx, shape, 2, NUMC_DTYPE_INT32);
+  NumcArray *i1 = numc_array_create(ctx, shape, 2, NUMC_DTYPE_INT32, nullptr);
+  NumcArray *i2 = numc_array_create(ctx, shape, 2, NUMC_DTYPE_INT32, nullptr);
+  NumcArray *iout = numc_array_create(ctx, shape, 2, NUMC_DTYPE_INT32, nullptr);
   int32_t di1[] = {-10, 20, -30, 40, -50, 60};
   int32_t di2[] = {10, -20, 30, -40, 50, -60};
   numc_array_write(i1, di1);

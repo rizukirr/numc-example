@@ -164,8 +164,9 @@ static int load_mnist_split(NumcCtx *ctx, const char *img_path,
 
   size_t x_shape[] = {n, MNIST_PIXELS};
   size_t y_shape[] = {n};
-  NumcArray *x = numc_array_create(ctx, x_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *y = numc_array_create(ctx, y_shape, 1, NUMC_DTYPE_UINT8);
+  NumcArray *x =
+      numc_array_create(ctx, x_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *y = numc_array_create(ctx, y_shape, 1, NUMC_DTYPE_UINT8, nullptr);
   if (!x || !y) {
     fprintf(stderr, "failed to create NumcArray for MNIST split\n");
     free(img_u8);
@@ -206,23 +207,29 @@ static int evaluate_softmax_classifier(NumcCtx *ctx, const NumcArray *x,
   size_t pred_shape[] = {n};
 
   NumcArray *logits0 =
-      numc_array_zeros(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *logits =
-      numc_array_zeros(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *row_max = numc_array_zeros(ctx, row_shape, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *row_max =
+      numc_array_create(ctx, row_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *shifted =
-      numc_array_zeros(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *exp_logits =
-      numc_array_zeros(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *row_sum = numc_array_zeros(ctx, row_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *probs = numc_array_zeros(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *row_sum =
+      numc_array_create(ctx, row_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *probs =
+      numc_array_create(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *probs_eps =
-      numc_array_zeros(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *log_probs =
-      numc_array_zeros(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *mul = numc_array_zeros(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *loss_sum = numc_array_zeros(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *preds = numc_array_zeros(ctx, pred_shape, 1, NUMC_DTYPE_INT64);
+      numc_array_create(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *mul =
+      numc_array_create(ctx, logits_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *loss_sum =
+      numc_array_create(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *preds =
+      numc_array_create(ctx, pred_shape, 1, NUMC_DTYPE_INT64, nullptr);
 
   if (!logits0 || !logits || !row_max || !shifted || !exp_logits || !row_sum ||
       !probs || !probs_eps || !log_probs || !mul || !loss_sum || !preds) {
@@ -281,37 +288,43 @@ static int train_mnist_softmax(NumcCtx *ctx, const MnistSplit *train,
 
   NumcArray *w = numc_array_random_xavier(ctx, w_shape, 2, NUMC_DTYPE_FLOAT32,
                                           MNIST_PIXELS, MNIST_CLASSES);
-  NumcArray *b = numc_array_zeros(ctx, b_shape, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *b =
+      numc_array_create(ctx, b_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
 
-  NumcArray *logits0 =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *logits =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *logits0 = numc_array_create(ctx, train_logits_shape, 2,
+                                         NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *logits = numc_array_create(ctx, train_logits_shape, 2,
+                                        NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *row_max =
-      numc_array_zeros(ctx, train_row_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *shifted =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *exp_logits =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, train_row_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *shifted = numc_array_create(ctx, train_logits_shape, 2,
+                                         NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *exp_logits = numc_array_create(ctx, train_logits_shape, 2,
+                                            NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *row_sum =
-      numc_array_zeros(ctx, train_row_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *probs =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *probs_eps =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *log_probs =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *mul =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *dlogits =
-      numc_array_zeros(ctx, train_logits_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *dw = numc_array_zeros(ctx, w_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *db = numc_array_zeros(ctx, b_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *scaled_dw = numc_array_zeros(ctx, w_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *scaled_db = numc_array_zeros(ctx, b_shape, 1, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, train_row_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *probs = numc_array_create(ctx, train_logits_shape, 2,
+                                       NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *probs_eps = numc_array_create(ctx, train_logits_shape, 2,
+                                           NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *log_probs = numc_array_create(ctx, train_logits_shape, 2,
+                                           NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *mul = numc_array_create(ctx, train_logits_shape, 2,
+                                     NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *dlogits = numc_array_create(ctx, train_logits_shape, 2,
+                                         NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *dw =
+      numc_array_create(ctx, w_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *db =
+      numc_array_create(ctx, b_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *scaled_dw =
+      numc_array_create(ctx, w_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *scaled_db =
+      numc_array_create(ctx, b_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *loss_sum =
-      numc_array_zeros(ctx, (size_t[]){1}, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *preds = numc_array_zeros(ctx, pred_shape, 1, NUMC_DTYPE_INT64);
+      numc_array_create(ctx, (size_t[]){1}, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *preds =
+      numc_array_create(ctx, pred_shape, 1, NUMC_DTYPE_INT64, nullptr);
 
   if (!train_one_hot || !test_one_hot || !x_t || !w || !b || !logits0 ||
       !logits || !row_max || !shifted || !exp_logits || !row_sum || !probs ||

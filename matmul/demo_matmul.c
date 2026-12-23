@@ -7,12 +7,12 @@ static void demo_matmul(NumcCtx *ctx) {
 
   /* Create two matrices */
   size_t shape1[] = {2, 3};
-  NumcArray *a = numc_array_create(ctx, shape1, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *a = numc_array_create(ctx, shape1, 2, NUMC_DTYPE_FLOAT32, nullptr);
   float data1[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
   numc_array_write(a, data1);
 
   size_t shape2[] = {3, 2};
-  NumcArray *b = numc_array_create(ctx, shape2, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *b = numc_array_create(ctx, shape2, 2, NUMC_DTYPE_FLOAT32, nullptr);
   float data2[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
   numc_array_write(b, data2);
 
@@ -22,7 +22,8 @@ static void demo_matmul(NumcCtx *ctx) {
   numc_array_print(b);
 
   size_t shape3[] = {2, 2};
-  NumcArray *out = numc_array_zeros(ctx, shape3, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *out =
+      numc_array_create(ctx, shape3, 2, NUMC_DTYPE_FLOAT32, nullptr);
 
   /* Perform matrix multiplication */
   label("Perform matrix multiplication");

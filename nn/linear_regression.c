@@ -37,10 +37,13 @@ static int run(NumcCtx *ctx) {
   float w_true_data[] = {3.0f, 2.0f};
   float b_true_val = 1.0f;
 
-  NumcArray *w_true = numc_array_create(ctx, w_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *y_clean = numc_array_zeros(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *w_true =
+      numc_array_create(ctx, w_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *y_clean =
+      numc_array_create(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *noise = numc_array_randn(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *y = numc_array_zeros(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *y =
+      numc_array_create(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
 
   if (!w_true || !y_clean || !noise || !y) {
     fprintf(stderr, "allocation failure: data arrays\n");
@@ -59,8 +62,10 @@ static int run(NumcCtx *ctx) {
   CHECK_NUMC(numc_add(y_clean, noise, y));
 
   /* ── model parameters ────────────────────────────────────────────────── */
-  NumcArray *w = numc_array_zeros(ctx, w_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *b = numc_array_zeros(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *w =
+      numc_array_create(ctx, w_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *b =
+      numc_array_create(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
 
   if (!w || !b) {
     fprintf(stderr, "allocation failure: model parameters\n");
@@ -72,22 +77,30 @@ static int run(NumcCtx *ctx) {
   NumcArray *x_t = numc_array_transpose_copy(x, (size_t[]){1, 0});
 
   /* forward pass buffers */
-  NumcArray *pred = numc_array_zeros(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *pred_b = numc_array_zeros(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *pred =
+      numc_array_create(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *pred_b =
+      numc_array_create(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
 
   /* loss intermediates */
-  NumcArray *diff = numc_array_zeros(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *sq = numc_array_zeros(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *loss_out = numc_array_zeros(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *diff =
+      numc_array_create(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *sq =
+      numc_array_create(ctx, y_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *loss_out =
+      numc_array_create(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
 
   /* gradient accumulators */
-  NumcArray *dw = numc_array_zeros(ctx, w_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *db_arr = numc_array_zeros(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *dw =
+      numc_array_create(ctx, w_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *db_arr =
+      numc_array_create(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
 
   /* SGD scaled copies */
-  NumcArray *scaled_dw = numc_array_zeros(ctx, w_shape, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *scaled_dw =
+      numc_array_create(ctx, w_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *scaled_db =
-      numc_array_zeros(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, one_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
 
   if (!x_t || !pred || !pred_b || !diff || !sq || !loss_out || !dw || !db_arr ||
       !scaled_dw || !scaled_db) {

@@ -6,8 +6,10 @@ static void demo_log(NumcCtx *ctx) {
   /* float32 — bit-manipulation kernel, powers of 2 are exact */
   label("float32: log([1, 2, 4, 8])");
   size_t shape1[] = {4};
-  NumcArray *f32 = numc_array_create(ctx, shape1, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *f32_out = numc_array_zeros(ctx, shape1, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *f32 =
+      numc_array_create(ctx, shape1, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *f32_out =
+      numc_array_create(ctx, shape1, 1, NUMC_DTYPE_FLOAT32, nullptr);
   float df32[] = {1.0f, 2.0f, 4.0f, 8.0f};
   numc_array_write(f32, df32);
   printf("in:  ");
@@ -19,8 +21,10 @@ static void demo_log(NumcCtx *ctx) {
   /* float64 — same bit-manipulation approach, double precision */
   label("float64: log([1, 2, 4, 8])");
   size_t shape2[] = {4};
-  NumcArray *f64 = numc_array_create(ctx, shape2, 1, NUMC_DTYPE_FLOAT64);
-  NumcArray *f64_out = numc_array_zeros(ctx, shape2, 1, NUMC_DTYPE_FLOAT64);
+  NumcArray *f64 =
+      numc_array_create(ctx, shape2, 1, NUMC_DTYPE_FLOAT64, nullptr);
+  NumcArray *f64_out =
+      numc_array_create(ctx, shape2, 1, NUMC_DTYPE_FLOAT64, nullptr);
   double df64[] = {1.0, 2.0, 4.0, 8.0};
   numc_array_write(f64, df64);
   printf("in:  ");
@@ -32,8 +36,9 @@ static void demo_log(NumcCtx *ctx) {
   /* int8 — cast through float32 log, result truncated to int8 */
   label("int8: log([1, 2, 4, 8]) — cast through float, truncated");
   size_t shape3[] = {4};
-  NumcArray *i8 = numc_array_create(ctx, shape3, 1, NUMC_DTYPE_INT8);
-  NumcArray *i8_out = numc_array_zeros(ctx, shape3, 1, NUMC_DTYPE_INT8);
+  NumcArray *i8 = numc_array_create(ctx, shape3, 1, NUMC_DTYPE_INT8, nullptr);
+  NumcArray *i8_out =
+      numc_array_create(ctx, shape3, 1, NUMC_DTYPE_INT8, nullptr);
   int8_t di8[] = {1, 2, 4, 8};
   numc_array_write(i8, di8);
   printf("in:  ");
@@ -45,8 +50,9 @@ static void demo_log(NumcCtx *ctx) {
   /* int32 — cast through float64 log, result truncated to int32 */
   label("int32: log([1, 4, 1024]) — cast through double, truncated");
   size_t shape4[] = {3};
-  NumcArray *i32 = numc_array_create(ctx, shape4, 1, NUMC_DTYPE_INT32);
-  NumcArray *i32_out = numc_array_zeros(ctx, shape4, 1, NUMC_DTYPE_INT32);
+  NumcArray *i32 = numc_array_create(ctx, shape4, 1, NUMC_DTYPE_INT32, nullptr);
+  NumcArray *i32_out =
+      numc_array_create(ctx, shape4, 1, NUMC_DTYPE_INT32, nullptr);
   int32_t di32[] = {1, 4, 1024};
   numc_array_write(i32, di32);
   printf("in:  ");
@@ -58,7 +64,8 @@ static void demo_log(NumcCtx *ctx) {
   /* inplace variant */
   label("numc_log_inplace (float32, mutates in place)");
   size_t shape5[] = {4};
-  NumcArray *ip = numc_array_create(ctx, shape5, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *ip =
+      numc_array_create(ctx, shape5, 1, NUMC_DTYPE_FLOAT32, nullptr);
   float dip[] = {1.0f, 2.0f, 4.0f, 8.0f};
   numc_array_write(ip, dip);
   printf("before: ");

@@ -5,7 +5,7 @@ static void demo_properties(NumcCtx *ctx) {
 
   size_t shape[] = {2, 3, 4};
   float val = 1.0f;
-  NumcArray *a = numc_array_fill(ctx, shape, 3, NUMC_DTYPE_FLOAT32, &val);
+  NumcArray *a = numc_array_create(ctx, shape, 3, NUMC_DTYPE_FLOAT32, &val);
 
   printf("ndim:      %zu\n", numc_array_ndim(a));
   printf("size:      %zu\n", numc_array_size(a));

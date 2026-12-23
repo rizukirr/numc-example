@@ -5,7 +5,7 @@ static void demo_shape(NumcCtx *ctx) {
 
   /* Setup: 2x3 array [1..6] */
   size_t shape[] = {2, 3};
-  NumcArray *a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_INT32);
+  NumcArray *a = numc_array_create(ctx, shape, 2, NUMC_DTYPE_INT32, nullptr);
   int32_t data[] = {1, 2, 3, 4, 5, 6};
   numc_array_write(a, data);
 
@@ -48,7 +48,7 @@ static void demo_shape(NumcCtx *ctx) {
   /* numc_array_slice — view, no data copy */
   label("NUMC_SLICE (row 1 of 2x3 = 3 elements)");
   size_t shape2[] = {2, 3};
-  NumcArray *b = numc_array_create(ctx, shape2, 2, NUMC_DTYPE_INT32);
+  NumcArray *b = numc_array_create(ctx, shape2, 2, NUMC_DTYPE_INT32, nullptr);
   int32_t data2[] = {10, 20, 30, 40, 50, 60};
   numc_array_write(b, data2);
   printf("original:\n");
