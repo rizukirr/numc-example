@@ -6,8 +6,10 @@ static void demo_clip(NumcCtx *ctx) {
   /* float32 — clamp values to [2.0, 5.0] */
   label("float32: clip([1, 2, 3, 4, 5, 6], min=2, max=5)");
   size_t shape1[] = {6};
-  NumcArray *f32 = numc_array_create(ctx, shape1, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *f32_out = numc_array_zeros(ctx, shape1, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *f32 =
+      numc_array_create(ctx, shape1, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *f32_out =
+      numc_array_create(ctx, shape1, 1, NUMC_DTYPE_FLOAT32, nullptr);
   float df32[] = {1.0f, 2.0f, 3.0f, 4.0f, 5.0f, 6.0f};
   numc_array_write(f32, df32);
   printf("in:  ");
@@ -19,8 +21,9 @@ static void demo_clip(NumcCtx *ctx) {
   /* int32 — 2D array */
   label("int32: clip 2x3, min=-10, max=10");
   size_t shape2[] = {2, 3};
-  NumcArray *i32 = numc_array_create(ctx, shape2, 2, NUMC_DTYPE_INT32);
-  NumcArray *i32_out = numc_array_zeros(ctx, shape2, 2, NUMC_DTYPE_INT32);
+  NumcArray *i32 = numc_array_create(ctx, shape2, 2, NUMC_DTYPE_INT32, nullptr);
+  NumcArray *i32_out =
+      numc_array_create(ctx, shape2, 2, NUMC_DTYPE_INT32, nullptr);
   int32_t di32[] = {-50, -5, 0, 5, 50, 100};
   numc_array_write(i32, di32);
   printf("in:\n");
@@ -32,7 +35,8 @@ static void demo_clip(NumcCtx *ctx) {
   /* inplace variant */
   label("numc_clip_inplace (float32, clamp to [0, 3])");
   size_t shape3[] = {4};
-  NumcArray *ip = numc_array_create(ctx, shape3, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *ip =
+      numc_array_create(ctx, shape3, 1, NUMC_DTYPE_FLOAT32, nullptr);
   float dip[] = {-1.0f, 1.5f, 3.5f, 10.0f};
   numc_array_write(ip, dip);
   printf("before: ");

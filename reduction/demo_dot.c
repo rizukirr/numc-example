@@ -9,11 +9,14 @@ static void demo_dot(NumcCtx *ctx) {
   label("1D-1D Vector Inner Product");
   float d1[] = {1.0f, 2.0f, 3.0f};
   float d2[] = {4.0f, 5.0f, 6.0f};
-  NumcArray *a1 = numc_array_create(ctx, (size_t[]){3}, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *b1 = numc_array_create(ctx, (size_t[]){3}, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *a1 =
+      numc_array_create(ctx, (size_t[]){3}, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *b1 =
+      numc_array_create(ctx, (size_t[]){3}, 1, NUMC_DTYPE_FLOAT32, nullptr);
   numc_array_write(a1, d1);
   numc_array_write(b1, d2);
-  NumcArray *out1 = numc_array_zeros(ctx, (size_t[]){1}, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *out1 =
+      numc_array_create(ctx, (size_t[]){1}, 1, NUMC_DTYPE_FLOAT32, nullptr);
   numc_dot(a1, b1, out1);
   printf("a: ");
   numc_array_print(a1);
@@ -27,13 +30,13 @@ static void demo_dot(NumcCtx *ctx) {
   float m1[] = {1, 2, 3, 4, 5, 6};    // 2x3
   float m2[] = {7, 8, 9, 10, 11, 12}; // 3x2
   NumcArray *a2 =
-      numc_array_create(ctx, (size_t[]){2, 3}, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, (size_t[]){2, 3}, 2, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *b2 =
-      numc_array_create(ctx, (size_t[]){3, 2}, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, (size_t[]){3, 2}, 2, NUMC_DTYPE_FLOAT32, nullptr);
   numc_array_write(a2, m1);
   numc_array_write(b2, m2);
   NumcArray *out2 =
-      numc_array_create(ctx, (size_t[]){2, 2}, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, (size_t[]){2, 2}, 2, NUMC_DTYPE_FLOAT32, nullptr);
   numc_dot(a2, b2, out2);
   printf("A:\n");
   numc_array_print(a2);
@@ -45,10 +48,11 @@ static void demo_dot(NumcCtx *ctx) {
   /* 3. ND-1D Tensor-Vector */
   label("ND-1D Tensor-Vector Product (2x3 . 3 -> 2)");
   float v1[] = {1, 1, 1};
-  NumcArray *b3 = numc_array_create(ctx, (size_t[]){3}, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *b3 =
+      numc_array_create(ctx, (size_t[]){3}, 1, NUMC_DTYPE_FLOAT32, nullptr);
   numc_array_write(b3, v1);
   NumcArray *out3 =
-      numc_array_create(ctx, (size_t[]){2}, 1, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, (size_t[]){2}, 1, NUMC_DTYPE_FLOAT32, nullptr);
   numc_dot(a2, b3, out3);
   printf("Tensor A (2x3):\n");
   numc_array_print(a2);
@@ -60,9 +64,9 @@ static void demo_dot(NumcCtx *ctx) {
   /* 4. Scalar Case */
   label("0D Scalar . ND Product");
   float val = 10.0f;
-  NumcArray *a4 = numc_array_fill(ctx, NULL, 0, NUMC_DTYPE_FLOAT32, &val);
+  NumcArray *a4 = numc_array_create(ctx, NULL, 0, NUMC_DTYPE_FLOAT32, &val);
   NumcArray *out4 =
-      numc_array_create(ctx, (size_t[]){2, 3}, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, (size_t[]){2, 3}, 2, NUMC_DTYPE_FLOAT32, nullptr);
   numc_dot(a4, a2, out4);
   printf("Scalar s: ");
   numc_array_print(a4);

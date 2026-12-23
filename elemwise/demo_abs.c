@@ -12,8 +12,9 @@ static void demo_abs(NumcCtx *ctx) {
   /* --- signed integers --- */
   label("int8");
   size_t shape1[] = {6};
-  NumcArray *i8 = numc_array_create(ctx, shape1, 1, NUMC_DTYPE_INT8);
-  NumcArray *i8_out = numc_array_zeros(ctx, shape1, 1, NUMC_DTYPE_INT8);
+  NumcArray *i8 = numc_array_create(ctx, shape1, 1, NUMC_DTYPE_INT8, nullptr);
+  NumcArray *i8_out =
+      numc_array_create(ctx, shape1, 1, NUMC_DTYPE_INT8, nullptr);
   int8_t di8[] = {-5, -4, -3, 0, 3, 5};
   numc_array_write(i8, di8);
   printf("in:  ");
@@ -26,8 +27,10 @@ static void demo_abs(NumcCtx *ctx) {
    * -128 */
   label("int8: INT8_MIN edge case (abs(-128) wraps to -128)");
   size_t shape_edge[] = {1};
-  NumcArray *edge = numc_array_create(ctx, shape_edge, 1, NUMC_DTYPE_INT8);
-  NumcArray *edge_out = numc_array_zeros(ctx, shape_edge, 1, NUMC_DTYPE_INT8);
+  NumcArray *edge =
+      numc_array_create(ctx, shape_edge, 1, NUMC_DTYPE_INT8, nullptr);
+  NumcArray *edge_out =
+      numc_array_create(ctx, shape_edge, 1, NUMC_DTYPE_INT8, nullptr);
   int8_t d_edge[] = {-128};
   numc_array_write(edge, d_edge);
   printf("in:  ");
@@ -38,8 +41,9 @@ static void demo_abs(NumcCtx *ctx) {
 
   label("int32");
   size_t shape2[] = {2, 3};
-  NumcArray *i32 = numc_array_create(ctx, shape2, 2, NUMC_DTYPE_INT32);
-  NumcArray *i32_out = numc_array_zeros(ctx, shape2, 2, NUMC_DTYPE_INT32);
+  NumcArray *i32 = numc_array_create(ctx, shape2, 2, NUMC_DTYPE_INT32, nullptr);
+  NumcArray *i32_out =
+      numc_array_create(ctx, shape2, 2, NUMC_DTYPE_INT32, nullptr);
   int32_t di32[] = {-10, -20, -30, 10, 20, 30};
   numc_array_write(i32, di32);
   printf("in:\n");
@@ -51,8 +55,10 @@ static void demo_abs(NumcCtx *ctx) {
   /* --- floats: clears IEEE-754 sign bit, no overflow possible --- */
   label("float32");
   size_t shape3[] = {2, 3};
-  NumcArray *f32 = numc_array_create(ctx, shape3, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *f32_out = numc_array_zeros(ctx, shape3, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *f32 =
+      numc_array_create(ctx, shape3, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *f32_out =
+      numc_array_create(ctx, shape3, 2, NUMC_DTYPE_FLOAT32, nullptr);
   float df32[] = {-1.5f, -2.5f, -3.5f, 1.5f, 2.5f, 3.5f};
   numc_array_write(f32, df32);
   printf("in:\n");
@@ -64,7 +70,8 @@ static void demo_abs(NumcCtx *ctx) {
   /* --- inplace variant --- */
   label("numc_abs_inplace (float32, mutates in place)");
   size_t shape4[] = {4};
-  NumcArray *ip = numc_array_create(ctx, shape4, 1, NUMC_DTYPE_FLOAT32);
+  NumcArray *ip =
+      numc_array_create(ctx, shape4, 1, NUMC_DTYPE_FLOAT32, nullptr);
   float dip[] = {-1.0f, -2.0f, 3.0f, -4.0f};
   numc_array_write(ip, dip);
   printf("before: ");

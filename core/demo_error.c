@@ -5,14 +5,14 @@ static void demo_error(NumcCtx *ctx) {
 
   label("shape mismatch (add 2x3 + 3x2)");
   size_t s1[] = {2, 3}, s2[] = {3, 2};
-  NumcArray *a = numc_array_zeros(ctx, s1, 2, NUMC_DTYPE_INT32);
-  NumcArray *b = numc_array_zeros(ctx, s2, 2, NUMC_DTYPE_INT32);
-  NumcArray *out = numc_array_zeros(ctx, s1, 2, NUMC_DTYPE_INT32);
+  NumcArray *a = numc_array_create(ctx, s1, 2, NUMC_DTYPE_INT32, nullptr);
+  NumcArray *b = numc_array_create(ctx, s2, 2, NUMC_DTYPE_INT32, nullptr);
+  NumcArray *out = numc_array_create(ctx, s1, 2, NUMC_DTYPE_INT32, nullptr);
   int err = numc_add(a, b, out);
   printf("numc_add returned: %d (NUMC_ERR_SHAPE = %d)\n", err, NUMC_ERR_SHAPE);
 
   label("dtype mismatch (add int32 + float32)");
-  NumcArray *c = numc_array_zeros(ctx, s1, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *c = numc_array_create(ctx, s1, 2, NUMC_DTYPE_FLOAT32, nullptr);
   err = numc_add(a, c, out);
   printf("numc_add returned: %d (NUMC_ERR_TYPE = %d)\n", err, NUMC_ERR_TYPE);
 

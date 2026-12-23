@@ -42,7 +42,8 @@ static NumcArray *generate_data(NumcCtx *ctx) {
   size_t full_shape[] = {N_SAMPLES, FEATURES};
 
   /* Allocate output array */
-  NumcArray *data = numc_array_zeros(ctx, full_shape, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *data =
+      numc_array_create(ctx, full_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   if (!data) {
     return nullptr;
   }
@@ -87,7 +88,7 @@ static NumcArray *generate_data(NumcCtx *ctx) {
  */
 static NumcArray *init_centroids(NumcCtx *ctx, const NumcArray *x) {
   size_t shape[] = {K, FEATURES};
-  NumcArray *c = numc_array_zeros(ctx, shape, 2, NUMC_DTYPE_FLOAT32);
+  NumcArray *c = numc_array_create(ctx, shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   if (!c) {
     return nullptr;
   }
@@ -129,11 +130,13 @@ static int assign_step(NumcCtx *ctx, const NumcArray *x,
   NumcCheckpoint cp = numc_ctx_checkpoint(ctx);
 
   NumcArray *cent_row =
-      numc_array_zeros(ctx, cent_row_shape, 1, NUMC_DTYPE_FLOAT32);
-  NumcArray *diff = numc_array_zeros(ctx, diff_shape, 2, NUMC_DTYPE_FLOAT32);
-  NumcArray *sq = numc_array_zeros(ctx, diff_shape, 2, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, cent_row_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *diff =
+      numc_array_create(ctx, diff_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
+  NumcArray *sq =
+      numc_array_create(ctx, diff_shape, 2, NUMC_DTYPE_FLOAT32, nullptr);
   NumcArray *dist_k =
-      numc_array_zeros(ctx, dist_k_shape, 1, NUMC_DTYPE_FLOAT32);
+      numc_array_create(ctx, dist_k_shape, 1, NUMC_DTYPE_FLOAT32, nullptr);
 
   if (!cent_row || !diff || !sq || !dist_k) {
     numc_ctx_restore(ctx, cp);
